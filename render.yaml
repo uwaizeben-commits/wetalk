@@ -1,0 +1,27 @@
+services:
+  # Backend Web Service
+  - type: web
+    name: wetalk-backend
+    env: node
+    region: oregon
+    plan: free
+    branch: master
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: PORT
+        value: 10000
+
+  # Frontend Static Site
+  - type: web
+    name: wetalk-frontend
+    env: static
+    region: oregon
+    plan: free
+    branch: master
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
